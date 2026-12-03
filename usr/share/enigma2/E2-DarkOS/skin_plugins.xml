@@ -236,21 +236,21 @@
 	<screen name="EPGImportProfile" position="fill" title="EPG Import Profile" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="Screen_Menu1"/>
 		<widget name="config" position="396,210" size="1130,635" itemHeight="45" itemCornerRadius="6" font="Regular;28" scrollbarMode="showNever" valign="center" selectionPixmap="selections/sel_1130x45.png" />
-    	<widget render="Pager" connection="config" position="396,849" size="1130,25" transparent="1" backgroundColor="background" pagerForeground="white" pagerBackground="background" />
+    	<widget addon="Pager" connection="config" position="396,849" size="1130,25" transparent="1" backgroundColor="background" pagerForeground="white" pagerBackground="background" />
 	</screen>
 
 	<!-- EPG Import Sources -->
 	<screen name="EPGImportSources" position="fill" title="EPG Import Sources" flags="wfNoBorder" backgroundColor="transparent">
 		<panel name="Screen_Menu1"/>
 		<widget name="list" position="396,210" size="1130,635" itemHeight="45" itemCornerRadius="6" font="Regular;28" scrollbarMode="showNever" valign="center" selectionPixmap="selections/sel_1130x45.png" />
-    	<widget render="Pager" connection="list" position="396,849" size="1130,25" transparent="1" backgroundColor="background" pagerForeground="white" pagerBackground="background" />
+    	<widget addon="Pager" connection="list" position="396,849" size="1130,25" transparent="1" backgroundColor="background" pagerForeground="white" pagerBackground="background" />
 	</screen>
 
 	<!-- EPG Import Log -->
 	<screen name="EPGImportLog" position="fill" title="EPG Import Log" flags="wfNoBorder">
 		<panel name="Screen_1_1" />
 		<widget name="list" position="135,160" size="1650,12*45" itemHeight="45" itemCornerRadius="6" font="Regular;28" scrollbarMode="showNever" valign="center" selectionPixmap="selections/sel_1130x45.png" />
-    	<widget render="Pager" connection="list" position="145,915" size="1630,25" transparent="1" backgroundColor="background" pagerForeground="white" pagerBackground="background" />
+    	<widget addon="Pager" connection="list" position="145,915" size="1630,25" transparent="1" backgroundColor="background" pagerForeground="white" pagerBackground="background" />
 	</screen>
 
 	<!-- Cross EPG -->
