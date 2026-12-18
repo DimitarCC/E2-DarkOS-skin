@@ -229,5 +229,80 @@
 			<convert type="ConditionalShowHide"/>
 		</widget>
 </screen>
+<!-- Radio Infobars -->
+<screen name="ChannelSelectionRadio" position="fill" flags="wfNoBorder"  title="Radio">
+	<panel name="Screen_Window_Full"/>
+	<eLabel position="1203,105" size="1,708" backgroundColor="separator" zPosition="-5" />
+	<widget name="list" position="28,100" size="1152,682" enableWrapAround="1" colorServiceDescription="light_yellow" colorServiceDescriptionSelected="light_yellow"
+																	colorEventProgressbarBorder="blue" colorEventProgressbarBorderSelected="blue" colorEventProgressbar="blue" colorEventProgressbarSelected="yellow"
+																	picServiceEventProgressbar="window/progress.png" forgroundColorEventProgressbarBorder="background" foregroundColorServiceNotAvail="#777777"
+																	backgroundColor="background" serviceNumberFont="Regular;31" serviceNameFont="Regular;31" serviceInfoFont="Regular;26" additionalInfoFont="Regular;22"
+																	scrollbarSliderBorderWidth="1" scrollbarSliderForegroundColor="#e6e6e6" scrollbarSliderBorderColor="white" backgroundColorMarked="background2" backgroundColorMarkedSelected="darkgreen"
+																	scrollbarWidth="3" progressbarHeight="10" progressBarWidth="60" progressPercentWidth="80" itemHeight="52" itemHeightTwoLine="84" nonplayableMargins="0" textSeparator="  •  " sidesMargin="20" markerLine="1"
+																	markerTextAlignment="center" markerLineColor="separator" foregroundColorEventRemaining="potem" foregroundColorEventRemainingSelected="potem" serviceRemainingInfoFont="Regular;22" itemCornerRadius="6" />
+	<widget addon="Pager" connection="list" position="20,795" size="1160,25" transparent="1" backgroundColor="background" maxPages="15" />
+	<widget source="ServiceEvent" render="Label" position="1235,100" size="645,80" font="Regular; 34" backgroundColor="background2" transparent="1" valign="bottom" halign="left" noWrap="0" foregroundColor="light_green">
+		<convert type="EventName">Name</convert>
+	</widget>
+	<widget render="Label" source="ServiceEvent" backgroundColor="background2" halign="left" font="Regular; 28" position="1235,195" size="645,512" transparent="1">
+		<convert type="EventName">FullDescription</convert>
+	</widget>
+	<widget source="ServiceEvent" render="FixedLabel" text="" position="1231,723" size="645,1" backgroundColor="separator">
+		<convert type="EventName">Name</convert>
+		<convert type="ConditionalShowHide"/>
+	</widget>
+	<widget source="RdsDecoder" render="Label" backgroundColor="background2" position="1235,740" size="645,80" valign="center" halign="center" foregroundColor="#26b5ff" font="Regular;28" transparent="1" zPosition="2">
+		<convert type="RdsInfo">RadioText</convert>
+	</widget>
+	<widget source="session.CurrentService" render="Picon" position="90,858" size="227,130" zPosition="12" alphatest="blend">
+		<convert type="ServiceName">Reference</convert>
+	</widget>
+	<eLabel position="28,840" size="1848,1" backgroundColor="separator" zPosition="-5" />
+	<widget backgroundColor="background2" font="Bold; 30" foregroundColor="white" halign="center" position="1630,850" render="Label" size="240,40" source="global.CurrentTime" transparent="1" valign="top" zPosition="21">
+		<convert type="ClockToText">Format: %A</convert>
+	</widget>
+	<widget backgroundColor="background2" font="Bold; 60" foregroundColor="white" halign="center" position="1630,883" render="Label" size="240,70" source="global.CurrentTime" transparent="1" valign="top" zPosition="20">
+		<convert type="ClockToText">Default</convert>
+	</widget>
+	<widget backgroundColor="background2" font="Bold; 30" foregroundColor="white" halign="center" position="1630,953" render="Label" size="240,40" source="global.CurrentTime" transparent="1" valign="top" zPosition="20">
+		<convert type="ClockToText">Format: %d %B %Y</convert>
+	</widget>
+	<widget font="Regular; 32" foregroundColor="white" halign="left" noWrap="1" position="390,852" valign="center" render="Label" size="1200,51" source="session.CurrentService" backgroundColor="background" zPosition="100">
+		<convert type="ServiceName" nostrip="1">  •  ,NUMBER,NAME,ORBPOS,PROVIDER</convert>
+	</widget>
+	<widget source="session.Event_Now" render="Progress" position="390,908" zPosition="5" size="1220,4" backgroundColor="background" foregroundColor="blue" cornerRadius="2">
+		<convert type="EventTime">Progress</convert>
+	</widget>
+	<widget source="session.Event_Now" render="Label" position="390,918" size="80,36" font="Bold; 30" halign="left" backgroundColor="black" transparent="1" noWrap="1">
+		<convert type="EventTime">StartTime</convert>
+		<convert type="ClockToText">Default</convert>
+	</widget>
+	<widget source="session.Event_Now" render="Label" position="500,918" size="980,36" font="Regular; 30" halign="left" backgroundColor="dark_grey" transparent="1" foregroundColor="light_yellow">
+		<convert type="EventName">Name</convert>
+	</widget>
+	<widget render="FixedLabel" source="session.Event_Now" text="•" position="470,918" size="20,36" font="Bold; 30" halign="left" backgroundColor="dark_grey" transparent="1" noWrap="1" >
+		<convert type="EventName">Name</convert>
+		<convert type="ConditionalShowHide"/>
+	</widget>
+	<widget source="session.Event_Now" render="Label" position="1362,918" size="250,35" font="Bold;30" backgroundColor="dark_grey" halign="right" transparent="1" valign="center" foregroundColor="light_yellow">
+		<convert type="EventTime">Remaining</convert>
+		<convert type="RemainingToText">InMinutes</convert>
+	</widget>
+	<widget source="session.Event_Next" render="Label" position="390,953" size="80,36" font="Bold; 30" halign="left" backgroundColor="black" transparent="1" noWrap="1">
+		<convert type="EventTime">StartTime</convert>
+		<convert type="ClockToText">Default</convert>
+	</widget>
+	<widget render="FixedLabel" source="session.Event_Next" text="•" position="470,953" size="20,36" font="Bold; 30" halign="left" backgroundColor="dark_grey" transparent="1" noWrap="1" >
+		<convert type="EventName">Name</convert>
+		<convert type="ConditionalShowHide"/>
+	</widget>
+	<widget source="session.Event_Next" render="Label" position="500,953" zPosition="2" size="980,36" font="Regular; 30" valign="bottom" halign="left" transparent="1" noWrap="1" backgroundColor="dark_grey">
+		<convert type="EventName">Name</convert>
+	</widget>
+	<widget source="session.Event_Next" render="Label" position="1362,953" size="250,35" font="Bold;30" backgroundColor="dark_grey" halign="right" valign="center" transparent="1">
+		<convert type="EventTime">Duration</convert>
+		<convert type="ClockToText">InMinutes</convert>
+	</widget>
+</screen>
 
 </skin>
